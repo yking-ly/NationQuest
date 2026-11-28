@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Test your geography knowledge by matching flags to countries." />
+    <title>Flag Quest — Guess the Country</title>
+    <link rel="preconnect" href="https://flagcdn.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="" aria-label="Restart Flag Quest">
+          <span class="brand-mark" aria-hidden="true">⚑</span>
+          <span>FLAG QUEST</span>
+        </a>
+        <div class="scoreboard" aria-label="Game statistics">
+          <div><span class="stat-label">SCORE</span><strong id="score">0</strong></div>
+          <div class="divider" aria-hidden="true"></div>
+          <div><span class="stat-label">STREAK</span><strong id="streak">0</strong></div>
+        </div>
+      </header>
+
+      <section class="game-card" id="game" aria-labelledby="game-title">
+        <div class="round-row">
+          <p id="round-label">ROUND 1 OF 10</p>
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        </div>
+
+        <div class="question-copy">
+          <p class="eyebrow">IDENTIFY THE FLAG</p>
+          <h1 id="game-title">Which country does this flag belong to?</h1>
+        </div>
+
+        <figure class="flag-stage">
+          <span class="corner corner-a" aria-hidden="true"></span>
+          <span class="corner corner-b" aria-hidden="true"></span>
+          <img id="flag" alt="Mystery country flag" width="640" height="400" />
+        </figure>
+
+        <div class="answers" id="answers" aria-label="Country choices"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button class="next-button" id="next" type="button" hidden>Next flag <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="result-card" id="result" hidden aria-labelledby="result-title">
+        <div class="trophy" aria-hidden="true">🏁</div>
+        <p class="eyebrow">EXPEDITION COMPLETE</p>
+        <h1 id="result-title">Nice run!</h1>
+        <p class="final-score">You identified <strong id="final-score">0</strong> out of 10 flags.</p>
+        <p id="result-message"></p>
+        <button class="play-again" id="restart" type="button">Play again <span aria-hidden="true">↻</span></button>
+      </section>
+
+      <footer>
+        <span>10 FLAGS · 4 CHOICES · ONE WORLD</span>
+        <span class="key-hint">TIP: USE KEYS 1–4 TO ANSWER</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
