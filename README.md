@@ -1,4 +1,4 @@
-# Flag Quest
+# Nation Quest
 
 A real-time flags and capitals guessing game for solo players and parties of 2–8.
 

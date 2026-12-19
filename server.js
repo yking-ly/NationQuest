@@ -345,7 +345,7 @@ io.on('connection', async (socket) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, () => console.log(`Flag Quest running at http://localhost:${PORT}`));
+  server.listen(PORT, () => console.log(`Nation Quest running at http://localhost:${PORT}`));
 }
 
 module.exports = server;

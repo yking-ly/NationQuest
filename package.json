@@ -1,8 +1,8 @@
 {
-  "name": "flag-quest",
+  "name": "nation-quest",
   "version": "1.0.0",
   "private": true,
-  "description": "Real-time multiplayer country flag battles",
+  "description": "Real-time multiplayer flag and capital battles",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Battle players around the world in real-time country flag challenges." />
-    <title>Flag Quest — Multiplayer Flag Battles</title>
+    <meta name="description" content="Race the world in live flag and capital challenges with friends." />
+    <title>Nation Quest — Live Geography Battles</title>
     <link rel="preconnect" href="https://flagcdn.com" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -12,7 +12,7 @@
     <header class="site-header">
       <button class="brand" id="home-button" type="button" aria-label="Go to home">
         <span class="brand-mark" aria-hidden="true">⚑</span>
-        <span>FLAG QUEST</span>
+        <span>NATION QUEST</span>
       </button>
       <div class="header-actions">
         <div class="account-bar" id="account-bar" hidden><strong id="account-username"></strong><button id="sign-out" type="button">Sign out</button></div>
@@ -22,24 +22,46 @@
 
     <main class="shell">
       <section id="loading-view" class="view centered-view">
-        <div class="panel auth-card"><p class="eyebrow">FLAG QUEST</p><h1>Loading your expedition…</h1></div>
+        <div class="panel auth-card"><p class="eyebrow">NATION QUEST</p><h1>Loading your expedition…</h1></div>
       </section>
 
-      <section id="auth-view" class="view centered-view" hidden>
+      <section id="auth-view" class="view auth-landing" hidden>
+        <section class="auth-story" aria-labelledby="landing-title">
+          <p class="eyebrow">LIVE GEOGRAPHY ARENA</p>
+          <h1 id="landing-title">Know the world.<br /><em>Prove it.</em></h1>
+          <p class="auth-lead">Race the clock, recognize flags, master capitals, and climb above your friends in live geography battles.</p>
+
+          <div class="quiz-teaser" aria-label="Capital quiz preview">
+            <div class="teaser-top"><span><i></i> CAPITAL SPRINT</span><time>00:42</time></div>
+            <p>WHAT IS THE CAPITAL OF</p>
+            <h2>Japan?</h2>
+            <div class="teaser-answers"><span>Seoul</span><span class="is-answer">Tokyo <b>✓</b></span><span>Beijing</span><span>Bangkok</span></div>
+          </div>
+
+          <div class="auth-highlights" aria-label="Game highlights">
+            <div><strong>195</strong><span>countries</span></div>
+            <div><strong>2</strong><span>quiz modes</span></div>
+            <div><strong>8</strong><span>players max</span></div>
+          </div>
+        </section>
+
         <section class="panel auth-card" aria-labelledby="auth-title">
-          <p class="eyebrow">WELCOME, EXPLORER</p>
-          <h1 id="auth-title">Sign in to battle the world</h1>
-          <p>Your account saves your identity and keeps your username uniquely yours.</p>
+          <div class="auth-card-heading">
+            <span class="auth-badge">READY WHEN YOU ARE</span>
+            <h2 id="auth-title">Enter the arena</h2>
+            <p>Sign in to reserve your unique username and keep your identity across every match.</p>
+          </div>
           <button class="google-button" id="google-sign-in" type="button"><span>G</span> Continue with Google</button>
-          <div class="or-divider"><span>or use email</span></div>
+          <div class="or-divider"><span>or continue with email</span></div>
           <label class="field">Email address<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
           <label class="field">Password<input id="auth-password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" /></label>
           <div class="auth-actions">
-            <button class="primary" id="email-sign-in" type="button">Sign in <span>→</span></button>
+            <button class="primary" id="email-sign-in" type="button">Sign in</button>
             <button class="secondary" id="email-sign-up" type="button">Create account</button>
           </div>
           <p class="error" id="auth-error" role="alert"></p>
           <p class="auth-status" id="auth-status" aria-live="polite"></p>
+          <p class="auth-terms">By continuing, you agree to play fair and keep the competition friendly.</p>
         </section>
       </section>
 
