@@ -2,62 +2,199 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Test your geography knowledge by matching flags to countries." />
-    <title>Flag Quest — Guess the Country</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Battle players around the world in real-time country flag challenges." />
+    <title>Flag Quest — Multiplayer Flag Battles</title>
     <link rel="preconnect" href="https://flagcdn.com" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <header class="site-header">
+      <button class="brand" id="home-button" type="button" aria-label="Go to home">
+        <span class="brand-mark" aria-hidden="true">⚑</span>
+        <span>FLAG QUEST</span>
+      </button>
+      <div class="header-actions">
+        <div class="account-bar" id="account-bar" hidden><strong id="account-username"></strong><button id="sign-out" type="button">Sign out</button></div>
+        <div class="connection"><span id="connection-dot"></span><span id="connection-text">Connecting</span></div>
+      </div>
+    </header>
+
     <main class="shell">
-      <header class="topbar">
-        <a class="brand" href="" aria-label="Restart Flag Quest">
-          <span class="brand-mark" aria-hidden="true">⚑</span>
-          <span>FLAG QUEST</span>
-        </a>
-        <div class="scoreboard" aria-label="Game statistics">
-          <div><span class="stat-label">SCORE</span><strong id="score">0</strong></div>
-          <div class="divider" aria-hidden="true"></div>
-          <div><span class="stat-label">STREAK</span><strong id="streak">0</strong></div>
-        </div>
-      </header>
-
-      <section class="game-card" id="game" aria-labelledby="game-title">
-        <div class="round-row">
-          <p id="round-label">ROUND 1 OF 10</p>
-          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-        </div>
-
-        <div class="question-copy">
-          <p class="eyebrow">IDENTIFY THE FLAG</p>
-          <h1 id="game-title">Which country does this flag belong to?</h1>
-        </div>
-
-        <figure class="flag-stage">
-          <span class="corner corner-a" aria-hidden="true"></span>
-          <span class="corner corner-b" aria-hidden="true"></span>
-          <img id="flag" alt="Mystery country flag" width="640" height="400" />
-        </figure>
-
-        <div class="answers" id="answers" aria-label="Country choices"></div>
-        <p class="feedback" id="feedback" aria-live="polite"></p>
-        <button class="next-button" id="next" type="button" hidden>Next flag <span aria-hidden="true">→</span></button>
+      <section id="loading-view" class="view centered-view">
+        <div class="panel auth-card"><p class="eyebrow">FLAG QUEST</p><h1>Loading your expedition…</h1></div>
       </section>
 
-      <section class="result-card" id="result" hidden aria-labelledby="result-title">
-        <div class="trophy" aria-hidden="true">🏁</div>
-        <p class="eyebrow">EXPEDITION COMPLETE</p>
-        <h1 id="result-title">Nice run!</h1>
-        <p class="final-score">You identified <strong id="final-score">0</strong> out of 10 flags.</p>
-        <p id="result-message"></p>
-        <button class="play-again" id="restart" type="button">Play again <span aria-hidden="true">↻</span></button>
+      <section id="auth-view" class="view centered-view" hidden>
+        <section class="panel auth-card" aria-labelledby="auth-title">
+          <p class="eyebrow">WELCOME, EXPLORER</p>
+          <h1 id="auth-title">Sign in to battle the world</h1>
+          <p>Your account saves your identity and keeps your username uniquely yours.</p>
+          <button class="google-button" id="google-sign-in" type="button"><span>G</span> Continue with Google</button>
+          <div class="or-divider"><span>or use email</span></div>
+          <label class="field">Email address<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
+          <label class="field">Password<input id="auth-password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" /></label>
+          <div class="auth-actions">
+            <button class="primary" id="email-sign-in" type="button">Sign in <span>→</span></button>
+            <button class="secondary" id="email-sign-up" type="button">Create account</button>
+          </div>
+          <p class="error" id="auth-error" role="alert"></p>
+          <p class="auth-status" id="auth-status" aria-live="polite"></p>
+        </section>
       </section>
 
-      <footer>
-        <span>10 FLAGS · 4 CHOICES · ONE WORLD</span>
-        <span class="key-hint">TIP: USE KEYS 1–4 TO ANSWER</span>
-      </footer>
+      <section id="username-view" class="view centered-view" hidden>
+        <section class="panel auth-card" aria-labelledby="username-title">
+          <p class="eyebrow">ONE LAST STEP</p>
+          <h1 id="username-title">Choose your unique username</h1>
+          <p>This is how other players will know you. Usernames cannot be changed in this version.</p>
+          <label class="field">Username<input id="username-input" maxlength="20" autocomplete="username" placeholder="world_explorer7" /></label>
+          <p class="username-rule" id="username-rule">3–20 characters · begin with a letter · letters, numbers, and underscores only</p>
+          <button class="primary" id="claim-username" type="button">Claim username <span>→</span></button>
+          <p class="error" id="username-error" role="alert"></p>
+          <button class="text-button auth-sign-out" type="button">Use another account</button>
+        </section>
+      </section>
+
+      <section id="home-view" class="view" hidden>
+        <div class="hero">
+          <p class="eyebrow">REAL-TIME GEOGRAPHY BATTLES</p>
+          <h1>How much of the world can you name <em>before time runs out?</em></h1>
+          <p>Challenge friends or play solo with flags and capitals. Same questions, same clock, highest score wins.</p>
+        </div>
+
+        <div class="home-grid">
+          <section class="panel create-panel" aria-labelledby="create-title">
+            <div class="panel-number">01</div>
+            <h2 id="create-title">Create a party</h2>
+            <label class="field" id="player-name-field">Player name
+              <input id="player-name" maxlength="20" autocomplete="nickname" placeholder="Your name" />
+            </label>
+
+            <fieldset>
+              <legend>Game mode</legend>
+              <div class="mode-options">
+                <label><input type="radio" name="game-mode" value="flags" checked /><span><b>⚑</b><strong>Flags</strong></span></label>
+                <label><input type="radio" name="game-mode" value="capitals" /><span><b>◎</b><strong>Capitals</strong></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Battle time</legend>
+              <div class="duration-options">
+                <label><input type="radio" name="duration" value="60" checked /><span><strong>1</strong> min</span></label>
+                <label><input type="radio" name="duration" value="300" /><span><strong>5</strong> min</span></label>
+                <label><input type="radio" name="duration" value="600" /><span><strong>10</strong> min</span></label>
+              </div>
+            </fieldset>
+
+            <div class="settings-row">
+              <label class="field">Party size
+                <select id="max-players">
+                  <option value="2">2 players</option><option value="3">3 players</option>
+                  <option value="4" selected>4 players</option><option value="5">5 players</option>
+                  <option value="6">6 players</option><option value="7">7 players</option>
+                  <option value="8">8 players</option>
+                </select>
+              </label>
+              <label class="switch-field"><input id="public-room" type="checkbox" /><span></span><b>Public room</b></label>
+            </div>
+            <button class="primary" id="create-room" type="button">Create party <span>→</span></button>
+            <button class="secondary solo-button" id="play-solo" type="button">Play solo with this timer</button>
+          </section>
+
+          <div class="side-stack">
+            <section class="panel join-panel" aria-labelledby="join-title">
+              <div class="panel-number">02</div>
+              <h2 id="join-title">Join with a code</h2>
+              <div class="join-row">
+                <input id="room-code" maxlength="6" aria-label="Party code" placeholder="ABC123" />
+                <button class="secondary" id="join-room" type="button">Join</button>
+              </div>
+              <p class="error" id="home-error" role="alert"></p>
+            </section>
+
+            <section class="panel public-panel" aria-labelledby="public-title">
+              <div class="panel-heading"><div><p class="eyebrow">FREE FOR ALL</p><h2 id="public-title">Open parties</h2></div><button class="text-button" id="refresh-rooms" type="button">Refresh</button></div>
+              <div id="public-rooms" class="room-list"><p class="empty-state">Looking for open parties…</p></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="lobby-view" class="view" hidden>
+        <div class="lobby-heading">
+          <div><p class="eyebrow">PARTY LOBBY</p><h1>Gather your explorers</h1></div>
+          <button class="text-button leave-button" type="button">Leave party</button>
+        </div>
+        <div class="lobby-grid">
+          <section class="panel party-card">
+            <p class="label">PARTY CODE</p>
+            <button class="party-code" id="party-code" type="button" title="Copy invite link">------ <span>⧉</span></button>
+            <p>Share this code or invite link with your friends.</p>
+            <button class="secondary" id="copy-link" type="button">Copy invite link</button>
+            <div class="match-settings">
+              <div><span>◆</span><p><small>GAME MODE</small><strong id="lobby-mode">Flags</strong></p></div>
+              <div><span>◷</span><p><small>BATTLE TIME</small><strong id="lobby-duration">1 minute</strong></p></div>
+              <div><span>♟</span><p><small>PARTY SIZE</small><strong id="lobby-capacity">2 players</strong></p></div>
+              <div><span>◎</span><p><small>ACCESS</small><strong id="lobby-access">Private</strong></p></div>
+            </div>
+          </section>
+          <section class="panel players-card">
+            <div class="panel-heading"><h2>Players</h2><span id="player-count">0 / 2</span></div>
+            <div id="lobby-players" class="player-grid"></div>
+            <p class="error" id="lobby-error" role="alert"></p>
+            <button class="primary" id="start-game" type="button">Start battle <span>⚑</span></button>
+            <p class="host-note" id="host-note">Waiting for the host to start…</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="game-view" class="view" hidden>
+        <div class="battle-bar">
+          <div><span class="label">PARTY</span><strong id="game-code">------</strong></div>
+          <div class="main-clock" id="main-clock"><span>◷</span><time id="game-timer">01:00</time></div>
+          <div class="my-score"><span class="label">YOUR SCORE</span><strong id="my-score">0</strong></div>
+        </div>
+        <div class="battle-grid">
+          <section class="panel question-panel">
+            <p class="eyebrow" id="question-kicker">NAME THIS COUNTRY</p>
+            <figure class="flag-stage" id="flag-stage"><img id="flag" alt="Country flag to identify" width="640" height="400" /></figure>
+            <div class="capital-stage" id="capital-stage" hidden>
+              <span aria-hidden="true">◎</span>
+              <h2 id="capital-country"></h2>
+              <p>Which city is its capital?</p>
+            </div>
+            <div class="answers" id="answers"></div>
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+          </section>
+          <aside class="panel leaderboard-panel">
+            <p class="eyebrow">LIVE STANDINGS</p>
+            <h2>Leaderboard</h2>
+            <ol id="live-leaderboard" class="leaderboard"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section id="results-view" class="view" hidden>
+        <section class="panel results-panel">
+          <div class="trophy">🏁</div>
+          <p class="eyebrow">BATTLE COMPLETE</p>
+          <h1 id="result-title">The results are in</h1>
+          <ol id="final-leaderboard" class="leaderboard final"></ol>
+          <p class="error" id="results-error" role="alert"></p>
+          <div class="result-actions">
+            <button class="primary" id="rematch" type="button">Back to lobby <span>↻</span></button>
+            <button class="secondary leave-button" type="button">Leave party</button>
+          </div>
+          <p class="host-note" id="rematch-note">Waiting for the host…</p>
+        </section>
+      </section>
     </main>
+
+    <footer><span>195 COUNTRIES</span><span>2–8 PLAYERS</span><span>ONE WORLD</span></footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
