@@ -30,7 +30,7 @@ if (REDIS_URL) {
     .then(() => io.adapter(createAdapter(publisher, subscriber)));
 }
 
-app.use(express.static(path.join(__dirname, 'dist')));
+app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', async (_request, response) => response.json({ ok: true, rooms: await roomStore.count() }));
 app.get('/api/countries', (_request, response) => response.json(
   COUNTRIES.map(([code, name]) => [code, name, CAPITALS[code]])
@@ -38,7 +38,7 @@ app.get('/api/countries', (_request, response) => response.json(
 app.get('/api/config', (_request, response) => response.json({
   auth: AUTH_ENABLED ? { enabled: true, url: SUPABASE_URL, publishableKey: SUPABASE_PUBLISHABLE_KEY } : { enabled: false }
 }));
-app.get('*path', (_request, response) => response.sendFile(path.join(__dirname, 'dist', 'index.html')));
+app.get('*path', (_request, response) => response.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 function playerId(socket) {
   return socket.data.user?.id || socket.data.guestId || socket.id;
@@ -348,4 +348,5 @@ if (require.main === module) {
   server.listen(PORT, () => console.log(`Flag Quest running at http://localhost:${PORT}`));
 }
 
-module.exports = { app, server, rooms, roomStore, makeCode, publicRooms, endGame };
+module.exports = server;
+Object.assign(module.exports, { app, server, rooms, roomStore, makeCode, publicRooms, endGame });

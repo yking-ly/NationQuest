@@ -1,5 +1,4 @@
-const socketPath = ['localhost', '127.0.0.1'].includes(location.hostname) ? '/socket.io' : '/api/socket-io/socket.io';
-const socket = io({ autoConnect: false, path: socketPath, transports: ['websocket'] });
+const socket = io({ autoConnect: false, transports: ['websocket'] });
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const views = $$('.view');

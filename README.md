@@ -42,12 +42,12 @@ Accounts use persistent Supabase sessions. Every account must claim a case-insen
 The repository is prepared for Vercel Functions, Vercel WebSockets, and Redis-backed multiplayer rooms.
 
 1. Push this directory to a GitHub repository.
-2. Import that repository into Vercel and select **Other** as the framework preset.
+2. Import that repository into Vercel. The committed `vercel.json` selects the **Express** framework preset and enables Fluid compute.
 3. Add an Upstash Redis database from the Vercel Marketplace. Set `REDIS_URL` to its TLS connection string (`rediss://...`).
 4. Add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables.
-5. Deploy. `vercel.json` serves `dist/`, while the files in `api/` provide configuration, country data, and the Socket.IO endpoint.
+5. Deploy. Vercel runs the exported Express/Socket.IO server and serves the frontend assets from `public/`.
 6. Add the Vercel production URL to Supabase Authentication → URL Configuration and to the Google OAuth authorized origins.
 
-Production Socket.IO connections use `/api/socket-io/socket.io` with WebSocket-only transport. Multiplayer rooms, scores, and question positions are stored in Redis, Socket.IO events are shared through the Redis adapter, and signed-in players can resume a match after reconnecting.
+Production Socket.IO connections use `/socket.io` with WebSocket-only transport. Multiplayer rooms, scores, and question positions are stored in Redis, Socket.IO events are shared through the Redis adapter, and signed-in players can resume a match after reconnecting.
 
 Without `REDIS_URL`, local development uses in-memory rooms. Production deployments should always configure Redis. Rooms expire after two hours of inactivity.
